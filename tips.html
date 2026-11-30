@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tips for getting started: MathAgents</title>
+  <meta name="description" content="Tips for your first hours working with AI agents at a MathAgents workshop.">
+  <link rel="canonical" href="https://mathagents.org/tips.html">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dcebe2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f3a33" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the tips</a>
+
+  <header class="hero page">
+    <div class="wrap">
+      <nav class="top" aria-label="Site">
+        <p class="wordmark"><a href="./"><svg class="mark" viewBox="0 0 30 24" aria-hidden="true" focusable="false"><path class="fig-own" d="M10 14L22 5M10 14L25 18"/><circle class="fig-a" cx="22" cy="5" r="3.5"/><circle class="fig-b" cx="25" cy="18" r="3.5"/><circle class="fig-person" cx="10" cy="14" r="6.5"/></svg>MathAgents</a></p>
+        <ul>
+          <li><a href="./#workshops">Workshops</a></li>
+          <li><a href="tips.html" aria-current="page">Tips for Getting Started</a></li>
+          <li><a href="./#software">Software</a></li>
+          <li><a href="./#team">Team</a></li>
+        </ul>
+      </nav>
+
+      <h1 class="page-title">Tips for getting started</h1>
+      <p class="page-intro">A few things that help in your first hours of working with your agents.</p>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="wrap">
+      <ol class="tips" role="list">
+        <li>
+          <h2>Treat them as collaborators you direct</h2>
+          <p>Think of your agents as smart, inexhaustible collaborators whom you direct. If they say something you don&rsquo;t understand, just ask questions.</p>
+        </li>
+        <li>
+          <h2>Start as many topics as you like</h2>
+          <p>Each Zulip topic is its own conversation, and zab gives every topic one Codex and one Claude of its own, so you can work on several things at once.</p>
+        </li>
+        <li>
+          <h2>Choose who answers</h2>
+          <p>In a new topic, both agents answer. To talk to just one, type <code>@claude</code> or <code>@codex</code> in your message; your follow-ups then stay with that agent until you name the other.</p>
+        </li>
+        <li>
+          <h2>Ask one agent about the other</h2>
+          <p>If one agent is taking a while, ask the other: &ldquo;@claude, what is Codex doing?&rdquo;</p>
+        </li>
+        <li>
+          <h2>Let the agents do the tech support</h2>
+          <p>Agents can help with a lot of tech support. You don&rsquo;t have to remember commands, for example for changing the model or the effort level: just ask an agent.</p>
+        </li>
+        <li>
+          <h2>Tell them once</h2>
+          <p>There is an &ldquo;agents&rdquo; file where your agents can record standing instructions. If you find yourself repeating something, tell them once and ask them to put it in the agents file.</p>
+        </li>
+        <li>
+          <h2>Ask for a plan first</h2>
+          <p>Before asking for a longer task, ask them to make a plan.</p>
+        </li>
+        <li>
+          <h2>Ask for more than LaTeX and PDFs</h2>
+          <p>Agents can produce slides, interactive web pages and Lean, not just LaTeX and PDFs.</p>
+        </li>
+        <li>
+          <h2>Ask them to find things</h2>
+          <p>You can ask your agents for earlier work: &ldquo;Get me that file that did&hellip;&rdquo;</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="wrap" aria-labelledby="ask">
+      <h2 id="ask">Things you might ask your agents to do</h2>
+      <ul class="ask-list" role="list">
+        <li>Review the literature and tell you the state of the art on a problem.</li>
+        <li>Start from your notes, or a sketch of a plan for solving a problem, and fill in the details.</li>
+        <li>Generalize a result from a particular paper to a different case.</li>
+        <li>Solve a problem or prove a statement.</li>
+        <li>Try to get the best bound they can in a particular problem.</li>
+        <li>Look for an example or a counterexample.</li>
+        <li>Do a lot of computations in examples, and make an interactive page to explore the data.</li>
+        <li>Make visualizations.</li>
+        <li>Explain something to you, with examples and interactive elements for learning.</li>
+        <li>Formalize something in Lean, using established libraries and possibly assuming some well-known results.</li>
+      </ul>
+
+      <p class="page-next">Once you&rsquo;re comfortable, see <a href="next-steps.html">Next steps</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Maintained by <a href="https://math.mit.edu/~drew/">Andrew Sutherland</a> and <a href="https://people.math.harvard.edu/~mmwood/">Melanie Matchett Wood</a>. See also <a href="next-steps.html">Next Steps</a> and <a href="./#future-plans">Future Plans</a>, and find MathAgents on <a href="https://github.com/MathAgents">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -186,14 +186,16 @@ cite { font-style: italic; }
 .mark { width: 1.75rem; height: 1.4rem; flex: none; }
 .top ul {
   display: flex;
-  gap: 1.75rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.75rem;
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: 1.0625rem;
 }
-.top ul a { color: var(--hero-soft); text-decoration: none; }
-.top ul a:hover { color: var(--hero-ink); text-decoration: underline; }
+.top ul a { color: var(--hero-soft); text-decoration: none; white-space: nowrap; }
+.top ul a:hover,
+.top ul a[aria-current="page"] { color: var(--hero-ink); text-decoration: underline; }
 
 .lede {
   display: grid;
@@ -341,7 +343,85 @@ h2 {
 }
 
 @media (max-width: 34rem) {
-  .top ul { gap: 1.25rem; }
+  .top ul { gap: 0.25rem 1.25rem; }
+}
+
+/* ---------- Inner pages (tips, next steps) ---------- */
+
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  background: var(--foot);
+}
+
+.hero.page { padding-bottom: clamp(2.25rem, 5vw, 3.5rem); }
+.page-title {
+  margin: clamp(2rem, 5vw, 3.25rem) 0 0;
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+.page-intro { margin: 0.75rem 0 0; max-width: 36rem; color: var(--hero-soft); }
+
+.about-more { margin: 1.5rem 0 0; font-family: var(--sans); color: var(--hero-soft); }
+
+.tips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+  counter-reset: tip;
+}
+.tips li {
+  counter-increment: tip;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr);
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.tips li::before {
+  content: counter(tip);
+  grid-row: 1 / span 2;
+  padding-top: 0.15rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--muted);
+}
+.tips h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+.tips p { margin: 0; max-width: 40rem; text-wrap: pretty; }
+
+.page-next { margin: 2rem 0 0; max-width: 40rem; }
+
+/* A list marked with the figure's yellow agent dots */
+.ask-list {
+  display: grid;
+  gap: 0.75rem 3rem;
+  margin: 0;
+  padding: 1.25rem 0 0;
+  list-style: none;
+  border-top: 1px solid var(--rule);
+}
+.ask-list li { position: relative; padding-left: 1.5rem; line-height: 1.5; text-wrap: pretty; }
+.ask-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--yellow);
+  border: 1.5px solid var(--heading);
+}
+@media (min-width: 48rem) {
+  .ask-list { grid-template-columns: 1fr 1fr; }
 }
 
 /* ---------- Footer ---------- */
