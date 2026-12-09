@@ -346,9 +346,10 @@ h2 {
   .top ul { gap: 0.25rem 1.25rem; }
 }
 
-/* ---------- Inner pages (tips, next steps) ---------- */
+/* ---------- Inner pages (tips, next steps, guide) ---------- */
 
-code {
+/* code: names of files and programs; kbd: what you type in Zulip; samp: what a bot replies */
+code, kbd, samp {
   font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   font-size: 0.85em;
   padding: 0.05em 0.3em;
@@ -399,6 +400,9 @@ code {
 
 .page-next { margin: 2rem 0 0; max-width: 40rem; }
 
+/* "More in the guide", at the end of a tip */
+.more { font-family: var(--sans); font-size: 0.9375rem; white-space: nowrap; }
+
 /* A list marked with the figure's yellow agent dots */
 .ask-list {
   display: grid;
@@ -422,6 +426,103 @@ code {
 }
 @media (min-width: 48rem) {
   .ask-list { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- The workshop guide (guide.html) ---------- */
+
+.guide > * { max-width: 46rem; }
+.guide p { margin: 0 0 1rem; text-wrap: pretty; }
+.guide [id] { scroll-margin-top: 1.5rem; }
+.guide :is(code, kbd, samp) { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* A command or a name stays on one line (a browser may otherwise break a command after its "!",
+   or a name at a hyphen or slash); a long example message wraps at its spaces */
+.guide :is(code, kbd) { white-space: nowrap; }
+.guide kbd.msg { white-space: normal; }
+
+.guide section { margin-top: clamp(2.5rem, 6vw, 3.5rem); }
+.guide h2 small {
+  font-family: var(--sans);
+  font-size: 0.55em;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.guide h3 {
+  margin: 1.75rem 0 0.5rem;
+  color: var(--heading);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.guide section ul,
+.guide section ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+.guide section li { margin-bottom: 0.75rem; line-height: 1.55; text-wrap: pretty; }
+.guide section li::marker { color: var(--muted); }
+.guide .steps > li::marker { font-family: var(--sans); font-weight: 600; }
+.guide section li > ul { margin: 0.5rem 0 0; }
+.guide section li > ul > li { margin-bottom: 0.35rem; }
+.guide section li > p { margin: 0.5rem 0 0; }
+
+/* The item a link from another page lands on */
+.guide li:target,
+.guide tr:target > * { background: var(--foot); }
+.guide li:target { outline: 0.4rem solid var(--foot); border-radius: 1px; }
+
+/* Contents */
+.toc {
+  margin-top: 2rem;
+  padding-block: 1rem 0.75rem;
+  border-block: 1px solid var(--rule);
+  font-family: var(--sans);
+}
+.toc h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.toc ol { margin: 0; padding: 0; list-style: none; columns: 2 14rem; column-gap: 2rem; }
+.toc li { margin: 0 0 0.4rem; line-height: 1.35; break-inside: avoid; }
+
+/* The table of commands: it scrolls sideways, inside its box, if a phone is too narrow for it */
+.table-wrap {
+  overflow-x: auto;
+  margin: 0 0 1rem;
+  -webkit-overflow-scrolling: touch;
+}
+.guide table {
+  width: 100%;
+  min-width: 20rem;
+  border-collapse: collapse;
+  border-top: 1px solid var(--rule);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.guide th,
+.guide td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+  text-wrap: pretty;
+}
+.guide th:last-child,
+.guide td:last-child { padding-right: 0; }
+.guide th { font-family: var(--sans); font-weight: 600; color: var(--muted); }
+.guide td:first-child { width: 32%; }
+
+.guide .guide-source {
+  margin: clamp(2.5rem, 6vw, 3.5rem) 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  color: var(--muted);
 }
 
 /* ---------- Footer ---------- */
