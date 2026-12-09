@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workshop guide: MathAgents</title>
+  <meta name="description" content="How your MathAgents workshop setup works: signing in, talking to your agents, working with other participants, the commands, and sharing your results.">
+  <link rel="canonical" href="https://mathagents.org/guide.html">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#dcebe2" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1f3a33" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/source-serif-4-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to the guide</a>
+
+  <header class="hero page">
+    <div class="wrap">
+      <nav class="top" aria-label="Site">
+        <p class="wordmark"><a href="./"><svg class="mark" viewBox="0 0 30 24" aria-hidden="true" focusable="false"><path class="fig-own" d="M10 14L22 5M10 14L25 18"/><circle class="fig-a" cx="22" cy="5" r="3.5"/><circle class="fig-b" cx="25" cy="18" r="3.5"/><circle class="fig-person" cx="10" cy="14" r="6.5"/></svg>MathAgents</a></p>
+        <ul>
+          <li><a href="./#workshops">Workshops</a></li>
+          <li><a href="tips.html">Tips for Getting Started</a></li>
+          <li><a href="guide.html" aria-current="page">Workshop Guide</a></li>
+          <li><a href="./#software">Software</a></li>
+          <li><a href="./#team">Team</a></li>
+        </ul>
+      </nav>
+
+      <h1 class="page-title">Workshop guide</h1>
+      <p class="page-intro">How your workshop setup works, from signing in to sharing your results.</p>
+    </div>
+  </header>
+
+  <main id="content">
+    <div class="wrap guide">
+
+      <!--
+        This page is the workshop quick-start of zab (docs/quickstart.md in
+        MathAgents/zulip-agent-bridge), at the release named at the foot of the
+        page, in HTML. README.md says how to bring it up to date.
+      -->
+
+      <p class="guide-lead" id="your-setup"><strong>Your setup:</strong> a VM running Codex and Claude Code for you. Your Zulip channel <strong><code>&lt;you&gt;-sandbox</code></strong> (private, unless you make it public) has two bots, <strong>@Claude · you</strong> and <strong>@Codex · you</strong>. Your repository, <code>MathAgents/&lt;you&gt;</code> on GitHub, is checked out on the VM in <code>~/work/&lt;you&gt;</code>, and each topic works on its own branch of it. To use one topic&rsquo;s work in another, just ask the agent there (&ldquo;use what we found in <em>Line 9</em>&rdquo;). Everything happens in Zulip: you don&rsquo;t need SSH or a terminal.</p>
+
+      <nav class="toc" aria-labelledby="contents">
+        <h2 id="contents">Contents</h2>
+        <ol role="list">
+          <li><a href="#getting-started">Getting started</a></li>
+          <li><a href="#signing-in">Signing in</a></li>
+          <li><a href="#model-training">Opting out of model training</a></li>
+          <li><a href="#talking-to-the-agents">Talking to the agents</a></li>
+          <li><a href="#working-with-others">Working with other participants</a></li>
+          <li><a href="#vm-sleeps">Your VM sleeps when idle</a></li>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#installed">What is installed</a></li>
+          <li><a href="#sharing-results">Sharing results</a></li>
+          <li><a href="#help">Help</a></li>
+        </ol>
+      </nav>
+
+      <section aria-labelledby="getting-started">
+        <h2 id="getting-started">Getting started</h2>
+        <ol class="steps">
+          <li><strong>Sign in your two bots</strong> with your own accounts: your Claude account for <strong>@Claude · you</strong>, and your ChatGPT account for <strong>@Codex · you</strong>. &ldquo;<a href="#signing-in">Signing in</a>&rdquo;, below, says how. Codex needs one setting in ChatGPT first.</li>
+          <li id="first-topic">Open your channel <strong><code>&lt;you&gt;-sandbox</code></strong> (its &ldquo;Start here&rdquo; topic repeats these steps), start a topic and ask your question: both agents answer.</li>
+        </ol>
+      </section>
+
+      <section aria-labelledby="signing-in">
+        <h2 id="signing-in">Signing in</h2>
+        <p>You sign in your own two bots, with your own accounts: your Claude account for <strong>@Claude · you</strong>, and your ChatGPT account for <strong>@Codex · you</strong>. The agents run on your VM, which has no browser, so you approve each sign-in in your own browser: the bot sends you a link, and a code passes between that page and the bot.</p>
+
+        <h3 id="device-code">First, for Codex: turn on device code login in ChatGPT</h3>
+        <p>Codex signs in to ChatGPT with <strong>device code authentication</strong>, and can&rsquo;t connect without it. Turn it on before you sign in Codex: in ChatGPT (chatgpt.com), open <strong>Settings</strong>, then <strong>Security and login</strong> (on some accounts it is called <strong>Security</strong>), and enable <strong>device code login</strong> for Codex. With a ChatGPT workspace account, the workspace&rsquo;s administrator enables it, in the ChatGPT workspace permissions. OpenAI describes this in <a href="https://learn.chatgpt.com/docs/auth#preferred-device-code-authentication-beta">Codex&rsquo;s authentication page</a>.</p>
+
+        <h3 id="connect-claude">Sign in Claude</h3>
+        <ol class="steps">
+          <li>Send <kbd>!login</kbd> in a <strong>direct message</strong> (not in your sandbox) to <strong>@Claude · you</strong>. The bot names in your sandbox&rsquo;s &ldquo;Start here&rdquo; open that direct message; or start a direct message and type your own name: only your two bots match.</li>
+          <li>Open the link it sends, sign in with your Claude account, and approve.</li>
+          <li>The page shows a code, which you paste back into the same DM. ✅ means connected.</li>
+        </ol>
+
+        <h3 id="connect-codex">Sign in Codex</h3>
+        <ol class="steps">
+          <li>Check that device code login is on in ChatGPT (<a href="#device-code">above</a>).</li>
+          <li>Send <kbd>!login</kbd> in a <strong>direct message</strong> (not in your sandbox) to <strong>@Codex · you</strong>.</li>
+          <li>Open the link it sends, and sign in with your ChatGPT account.</li>
+          <li>On that page, type the code the bot sent you. Nothing goes back into the DM: the bot answers ✅ by itself once you&rsquo;re done.</li>
+        </ol>
+
+        <h3 id="sign-in-notes">Good to know</h3>
+        <ul>
+          <li>A sign-in waits 10 minutes for you, and <kbd>!login cancel</kbd> stops it.</li>
+          <li>Only you can sign in your bots: they answer no one else.</li>
+          <li>If you haven&rsquo;t signed in to Codex, it stays out; a Claude not signed in may answer that it isn&rsquo;t.</li>
+          <li><kbd>!vm</kbd> says whether Claude and Codex are signed in, and <kbd>!usage</kbd> shows your plan&rsquo;s limits (5-hour and weekly): see &ldquo;<a href="#commands">Commands</a>&rdquo;.</li>
+          <li>The agents&rsquo; sign-ins stay on your VM&rsquo;s disk when it sleeps (see &ldquo;<a href="#vm-sleeps">Your VM sleeps when idle</a>&rdquo;).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="model-training">
+        <h2 id="model-training">Opting out of model training</h2>
+        <p>Anthropic and OpenAI may use your conversations to train their models, depending on your account and its settings. Below is how to turn that off, as each company&rsquo;s own pages give it (read on December 9, 2026). Menus change: if yours look different, follow the linked page.</p>
+
+        <h3 id="training-claude">Claude</h3>
+        <p>With a personal Claude account, you choose whether Anthropic may use your chats and coding sessions to improve its models. On <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings">Anthropic&rsquo;s page</a>, on a computer or a phone:</p>
+        <ol class="steps">
+          <li>Select your name from your settings menu.</li>
+          <li>Select <strong>Settings</strong>, then <strong>Privacy</strong> (on the web: <a href="https://claude.ai/settings/data-privacy-controls">claude.ai/settings/data-privacy-controls</a>).</li>
+          <li>Under <strong>Help Improve our AI models</strong>, turn the switch off.</li>
+        </ol>
+        <p>The setting covers Claude Code when you use it from such an account, and Claude Code is the program your Claude agent runs in (<a href="https://code.claude.com/docs/en/data-usage">Claude Code: Data usage</a>). Once it is off, Anthropic does not use your new chats and coding sessions for future training. With a Claude account from a team or enterprise plan, Anthropic does not use your inputs and outputs to train its models by default (<a href="https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training">Anthropic: commercial products</a>).</p>
+
+        <h3 id="training-chatgpt">ChatGPT and Codex</h3>
+        <p>With a personal ChatGPT account, data sharing is on by default. On <a href="https://help.openai.com/en/articles/7730893-data-controls-in-chatgpt">OpenAI&rsquo;s page</a>, on the web:</p>
+        <ol class="steps">
+          <li>Open your profile menu.</li>
+          <li>Select <strong>Settings</strong>.</li>
+          <li>Select <strong>Data controls</strong>.</li>
+          <li>Turn off <strong>Improve the model for everyone</strong>.</li>
+        </ol>
+        <p>In the iOS and Android apps: open the sidebar, select your profile icon to open Settings, select <strong>Data controls</strong>, and turn off <strong>Improve the model for everyone</strong>. When you use Codex with a personal ChatGPT account, this preference applies to your Codex conversations too, so it covers your Codex agent; selecting <strong>Do not train on my content</strong> in OpenAI&rsquo;s <a href="https://privacy.openai.com/">Privacy Portal</a> works as well, and either is enough (<a href="https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance">OpenAI: how your data is used</a>). With a ChatGPT business, enterprise or education workspace, OpenAI does not use the workspace&rsquo;s content to train its models by default.</p>
+
+        <p>Both companies&rsquo; pages list exceptions, such as feedback you give with the thumbs up or down buttons in their own apps: see them for the details.</p>
+      </section>
+
+      <section aria-labelledby="talking-to-the-agents">
+        <h2 id="talking-to-the-agents">Talking to the agents</h2>
+        <ul>
+          <li id="who-answers"><strong>Type @claude or @codex to talk to one agent; a message without either goes to the one you last named in the topic, or to both.</strong> Start a new topic and just write your question: both agents answer it, each in its own session. To ask one agent only: <kbd class="msg">@claude find all elliptic curves of conductor 37 in the LMFDB</kbd>. A 👀 means a turn started. A status message shows progress and ends as ✅ <strong>Done</strong>, ⏹ <strong>Stopped</strong> or ❌ <strong>Failed</strong>, followed by the answer. If you haven&rsquo;t signed in to Codex, it stays out; a Claude not signed in may answer that it isn&rsquo;t.</li>
+          <li id="mentioning"><strong>Mentioning your bot:</strong> Type <kbd>@claude</kbd> (or <kbd>@codex</kbd>), anywhere in your message: that is enough, whether or not you then pick <strong>Claude · you</strong> (or <strong>Codex · you</strong>) from Zulip&rsquo;s list. Inside a quote or code it doesn&rsquo;t count. If Zulip says a bot &ldquo;is not subscribed to this channel&rdquo; and offers to subscribe it: in a new or shared channel, add your own two bots that way, accepting the offer only for <strong>Claude · you</strong> and <strong>Codex · you</strong>. Never subscribe someone else&rsquo;s bot.</li>
+          <li id="one-topic"><strong>One topic, one session per agent.</strong> Keep writing in the same topic and each agent&rsquo;s session continues. A message without an @ goes only to the agent you last wrote to by name in the topic (a command such as <kbd>@codex !usage</kbd> doesn&rsquo;t count, but <kbd>@codex !new</kbd> does), and to both in a topic where you haven&rsquo;t named one yet: after <kbd>@claude &hellip;</kbd>, your follow-ups stay with Claude until you name Codex. <kbd>!session</kbd> in a topic says where such a message goes there. This holds while you are the only person in the channel; with other people there, mention your agent every time (see &ldquo;<a href="#working-with-others">Working with other participants</a>&rdquo;).</li>
+          <li id="both-answer"><strong>To have both agents answer</strong> every message without an @: send <kbd>!unmentioned all</kbd> to either bot in a direct message. Each such message then goes to both, whatever you wrote before: after talking to Claude alone, it goes to Codex too, which then starts its own session in the topic. <kbd>!unmentioned last</kbd> switches back.</li>
+          <li id="while-working"><strong>While an agent is working,</strong> you can still write to it. Your message goes into the running turn (↪️), and the agent reads it at its next step, usually within a minute: ✅ then shows it has read it, and it replies in its status message. If the turn is already ending, the message is held (⏳) and answered when the turn ends, together with any other held messages. To interrupt the agent instead, send <kbd>!stop</kbd>.</li>
+          <li id="both-agents"><strong>Both agents in one topic:</strong> with each message, an agent also gets what the other answered since its own last turn. A command without an @ goes where a message without an @ would; where that is both, <kbd>!stop</kbd> stops each running turn, <kbd>!status</kbd> gets two answers, and an agent the command doesn&rsquo;t concern says nothing, so <kbd>!model opus</kbd> changes Claude&rsquo;s model alone. <kbd>!help</kbd>, <kbd>!vm</kbd> and <kbd>!tools</kbd> get one answer.</li>
+          <li id="bridge-messages"><strong>Messages starting ⚠️ Bridge or 🔧 Bridge</strong> come from the bridge (the program that connects your agents to Zulip) or from the program the agent runs in, not from the agent itself. For example, when Claude Code, the program Claude runs in, blocks a command under its safety rules, the bridge says so; Claude is told as well and carries on.</li>
+          <li id="stop"><strong>Stop a turn:</strong> <kbd>!stop</kbd>, or react 🛑 on the status message. It stops the agent&rsquo;s sub-agents too. If a Codex turn ended while a sub-agent still ran (the bridge says so under its answer), <kbd>!stop</kbd> stops that sub-agent. With Codex, a command that the agent or a sub-agent started in the background keeps running after <kbd>!stop</kbd>: ask the agent to stop it.</li>
+          <li id="marked-topics"><strong>A topic marked @</strong> in the left sidebar is waiting for you: your bots mention you when a turn fails, needs your approval, or ends after running 2 minutes or more, and when a side answer (<kbd>!btw</kbd>) took a minute or more.</li>
+          <li id="notes"><strong>Notes for humans:</strong> start a message with <kbd>//</kbd> and the bots ignore it.</li>
+          <li id="rename"><strong>Rename or move a topic</strong> whenever you like: the session follows it.</li>
+          <li id="other-topics"><strong>Other topics:</strong> ask about one by name (&ldquo;what did we conclude in <em>Line 9</em>?&rdquo;) and the agent reads that topic itself, in any channel its bot is in.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="working-with-others">
+        <h2 id="working-with-others">Working with other participants</h2>
+        <ul>
+          <li>You administer your sandbox: invite someone into it, or create a channel and add them. Whoever creates a channel adds their own two bots to it; each person adds their own.</li>
+          <li>Whoever you invite into your sandbox sees its whole history, including your agents&rsquo; earlier answers, so invite people when you want to share. For a fresh start, create a new channel.</li>
+          <li>You may make your sandbox public, or add your agents to any channel you are in. They still answer only you.</li>
+          <li id="mention-every-time">In a channel with more than one person, each agent answers <strong>only messages that mention it, and only from its owner</strong>: there, a message without <kbd>@claude</kbd> or <kbd>@codex</kbd> goes to neither. This also holds when an organizer joins your sandbox to help: mention your agent in every message while they are there.</li>
+          <li>Each agent sees everything said in the topic since its last turn, so &ldquo;@Claude what do you think of Alice&rsquo;s result?&rdquo; works.</li>
+          <li>A message that <strong>starts</strong> with a mention of someone else&rsquo;s Claude (or Codex) reaches your own Claude (or Codex). A mention of someone else&rsquo;s bot later in the message does not.</li>
+          <li>File links work across people: anyone with a link can open it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="vm-sleeps">
+        <h2 id="vm-sleeps">Your VM sleeps when idle</h2>
+        <ul>
+          <li id="after-an-hour"><strong>After about an hour without use,</strong> your VM powers itself off, to save money. Everything on its disk stays: your files, your repository, your sessions and the agents&rsquo; sign-ins.</li>
+          <li id="wakes"><strong>Your next message wakes it.</strong> Write to one of your bots as usual, in a direct message or in a channel your bots are in. In a channel each bot that will answer reacts with ⏰: each bot you mention, or both if you mention none (one of them may react and then stay silent, if you last named the other in the topic); in a direct message it replies <samp>⏳ Starting your VM (about 30 seconds)&hellip;</samp>. Your message waits, and is answered once the VM is up: usually 15&ndash;20 seconds later than otherwise.</li>
+          <li id="what-counts"><strong>What counts as use:</strong> an agent at work, however long its turn takes; a message to your agents; a computation that keeps a CPU at least half busy; a terminal login. Commands such as <kbd>!status</kbd> don&rsquo;t count.</li>
+          <li id="long-computations"><strong>Long computations.</strong> A computation the agent runs during its turn keeps the VM awake until it ends. One left running in the background after the turn keeps it awake only while it keeps the CPU busy. A job that mostly waits, on the network or in a sleep, stops when the VM goes to sleep: before you start one, ask in your workshop&rsquo;s channel, and the organizers can keep your VM awake longer.</li>
+          <li id="background-jobs"><strong>Background jobs.</strong> An agent can run a long computation as a background job, which keeps the VM awake after its turn ends; when the job ends, zab posts in the topic and, for a job of 2 minutes or more, starts one more turn of the agent, a report turn, at most one in a row without a message from you; it uses your plan like a message, and after a job longer than an hour it costs as much as a long message, since the agent reads the whole conversation again.</li>
+          <li id="after-a-wake"><strong>Running programs don&rsquo;t survive the sleep;</strong> files do. After a wake, the first Lean check reads Mathlib from disk again and takes up to about two minutes; later ones take seconds.</li>
+          <li id="after-the-workshop"><strong>If you keep your VM after the workshop,</strong> it works the same way for as long as you keep it. The organizers tell you how long that is.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="commands">
+        <h2 id="commands">Commands <small>(type them in the topic)</small></h2>
+        <div class="table-wrap" role="region" aria-label="Table of commands" tabindex="0">
+          <table class="commands">
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr id="cmd-help"><td><kbd>!help</kbd></td><td>List the commands</td></tr>
+              <tr id="cmd-status"><td><kbd>!status</kbd></td><td>One line: idle, or running and for how long</td></tr>
+              <tr id="cmd-session"><td><kbd>!session</kbd></td><td>This session&rsquo;s details: workspace, settings, and the terminal command that continues it</td></tr>
+              <tr id="cmd-usage"><td><kbd>!usage</kbd></td><td>Your plan&rsquo;s limits (5-hour and weekly) and this session&rsquo;s context and tokens. Claude&rsquo;s limits are per account: Claude reports them only during a turn, so they are as of the last turn in any of its sessions, and the card says when. A limit that has reset since shows as unknown until the next turn. The token totals count what the session sent and received: cache reads are the context read back, cheap; cache writes are the context stored again, which costs most, after a new session, a <kbd>!btw</kbd> or a pause of over an hour. Each turn&rsquo;s own counts, its sub-agents&rsquo; included, are in its ✅ Done line</td></tr>
+              <tr id="cmd-vm"><td><kbd>!vm</kbd></td><td>How busy your VM&rsquo;s CPUs, memory and disk are, and whether Claude and Codex are signed in. In a direct message to either bot it works even when your bots answer nothing else: it then usually says whether the bridge (the program that connects your agents to Zulip) is running, instead of the sign-ins, and lists the programs using the most</td></tr>
+              <tr id="cmd-tools"><td><kbd>!tools</kbd></td><td>The software on your VM, by field, with each tool&rsquo;s version and how to call it. The agents are told to use these tools without being asked; name one to insist. It also works in a direct message to either bot</td></tr>
+              <tr id="cmd-stop"><td><kbd>!stop</kbd></td><td>Interrupt the current turn, or a Codex sub-agent left running</td></tr>
+              <tr id="cmd-diff"><td><kbd>!diff</kbd></td><td>Show the changes made since the session started</td></tr>
+              <tr id="cmd-file"><td><kbd class="msg">!file results/<wbr>table.csv</kbd></td><td>Upload a file from your repository</td></tr>
+              <tr id="cmd-handover"><td><kbd>!handover</kbd></td><td>The agent updates <code>HANDOVER.md</code>, commits and pushes, and replies with the commit hash and a link. With both agents in the topic, name one: <kbd>@claude !handover</kbd></td></tr>
+              <tr id="cmd-fork"><td><kbd class="msg">!fork check the cases up to 1000</kbd></td><td>Runs that in parallel, in a new topic <code>&lt;this topic&gt; ⑂ 1</code>, starting from a copy of this conversation and of its files, while this topic carries on. In a topic where both agents answer, the new topic has both, in the same files; <kbd>@claude !fork &hellip;</kbd> forks Claude alone. <kbd>--name small</kbd> names it <code>&lt;this topic&gt; ⑂ small</code>. The new topic works like any other, on a branch of its own: to bring its work back, ask an agent to merge that branch. When an agent there first answers, this topic gets a link to the answer, and the same agent here sees it with your next message</td></tr>
+              <tr id="cmd-btw"><td><kbd class="msg">!btw which file holds the main lemma?</kbd></td><td>Asks your agent something about this conversation without adding it to the conversation or stopping its work. It answers from what the conversation already holds, without tools, in a reply marked 💬 btw. Each side question is answered on its own: later ones don&rsquo;t see earlier ones</td></tr>
+              <tr id="cmd-queue"><td><kbd>!queue</kbd>, <kbd>!queue clear</kbd></td><td>Show or drop the messages held for the next turn</td></tr>
+              <tr id="cmd-live-link"><td><em>a live link to <code>dashboard/</code></em></td><td>Not a command: ask your agent for it, in words. A link that keeps the same URL as it updates, for a dashboard (see &ldquo;<a href="#sharing-results">Sharing results</a>&rdquo;)</td></tr>
+              <tr id="cmd-model"><td><kbd>!model</kbd>, <kbd>!effort</kbd></td><td>Show or change the model and the reasoning effort (a new session starts at <code>medium</code> with Claude, <code>high</code> with Codex)</td></tr>
+              <tr id="cmd-unmentioned"><td><kbd>!unmentioned all</kbd>, <kbd>!unmentioned last</kbd></td><td>Send it to either bot in a direct message. <code>all</code>: a message without an @ goes to both. <code>last</code>, the default: it goes only to the agent you last wrote to by name in the topic</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="installed">
+        <h2 id="installed">What is installed</h2>
+        <ul>
+          <li id="number-theory"><strong>Number theory:</strong>
+            <ul>
+              <li>PARI/GP 2.17.4: <code>gp</code>, and <code>cypari2</code> in Python;</li>
+              <li>GAP;</li>
+              <li>SageMath 10.9 (<code>sage</code>) and Magma, where the image has them: <kbd>!tools</kbd> lists what is installed;</li>
+              <li>Python with numpy, sympy and matplotlib.</li>
+            </ul>
+            <p>Both agents can query the <strong>LMFDB</strong> directly.</p>
+          </li>
+          <li id="latex"><strong>LaTeX:</strong> TeX Live with amsart, tikz-cd, xy, biblatex and biber, cleveref, and more. Ask for a compiled PDF; the agents build with <code>latexmk -pdf</code>.</li>
+          <li id="lean"><strong>Lean 4:</strong> Lean v4.34.1 and Mathlib are ready, prepared once for the whole VM: a Lean question in a new topic takes seconds, not minutes, and Lean projects in your repository take megabytes. The first Lean check after your VM wakes up takes longer, up to about two minutes (see &ldquo;<a href="#vm-sleeps">Your VM sleeps when idle</a>&rdquo;). The agents have Lean tools (goals, diagnostics, Mathlib search) and a Lean skill.
+            <ul>
+              <li id="comparator"><strong>comparator</strong> checks that a proof proves exactly the stated theorem, with no extra axioms. Ask the agent to &ldquo;check it with comparator&rdquo;.</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sharing-results">
+        <h2 id="sharing-results">Sharing results</h2>
+        <ul>
+          <li id="save-files">Ask the agent to <strong>save files inside your repository</strong> and name them, for example <code>plots/sha.png</code> or <code>paper/main.pdf</code>. PDFs and images are then uploaded to Zulip automatically. Files elsewhere on the VM are not.</li>
+          <li id="pdf-png"><strong>Documents: PDF. Figures: PNG.</strong> Zulip offers an SVG file only as a download, so SVG belongs inside HTML pages.</li>
+          <li id="file-links">Other files the agents name in their answers get links to <code>files.mathagents.org</code>, a copy of your repository as it was when the answer was posted. They open in any browser, for anyone who has the link, HTML pages included; one link opens that whole copy, not only the linked file. Your repository itself is on GitHub, which opens for you once you have access: put your GitHub username in the <strong>GitHub</strong> field of your Zulip profile (<em>Settings → Profile</em>), and accept the invitation GitHub e-mails you.</li>
+          <li id="text-files">Text files that aren&rsquo;t (Lean, LaTeX, Python, Markdown, CSV, JSON, &hellip;) are uploaded as <code>&lt;name&gt;.txt</code> copies so that you can read them in Zulip, up to 10 per answer, as they were when the answer was posted. Anything else is marked <em>(local)</em>.</li>
+          <li id="math">Math in the answers is rendered: the agents write LaTeX, and the bridge converts it.</li>
+          <li id="share-links"><strong>To share one file or folder alone,</strong> ask your agent for a share link: it opens only that, for anyone who has it, and keeps working until it is revoked, after your VM ends too. Ask an agent to revoke it while your VM runs, or the organizers after. Deleting your repository doesn&rsquo;t take share links down: revoke them first. A copy someone has already opened, or that a browser kept, can&rsquo;t be recalled.</li>
+          <li id="live-links"><strong>For a page that keeps changing,</strong> such as a project dashboard, ask your agent for a live link to it; it keeps the same URL as it updates. It opens the newest version the agent shared, for anyone who has the link, until it is revoked, like a share link.</li>
+          <li id="your-repository"><strong>Your repository is yours.</strong> You are its admin on GitHub: add collaborators (<em>Settings → Collaborators and teams</em>), and transfer it to your own account or delete it, best after your VM has ended. Deleting or transferring it during the workshop stops the agents&rsquo; file links and their final save of your work. Have collaborators work on branches of their own, not on <code>main</code> or a topic&rsquo;s <code>zab/&hellip;</code> branch, which the agents push to.</li>
+          <li id="commit-names"><strong>Who made a commit.</strong> The agents commit under their own names, <code>Claude · &lt;you&gt;</code> and <code>Codex · &lt;you&gt;</code>, with their bots&rsquo; addresses. On GitHub those commits show the name without a linked account, and yours still show you. <kbd>!status</kbd> shows the name in use.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="help">
+        <h2 id="help">Help</h2>
+        <p id="bots-stop-answering"><strong>If your bots stop answering,</strong> send <kbd>!vm</kbd> in a direct message to either bot: it works even then, and says whether the bridge is running. Then send <kbd>!restart</kbd> there: it restarts the bridge, which interrupts any running turn, and says when it is back, usually within a minute or two. <kbd>!restart codex</kbd> restarts Codex the same way, which also frees at once the memory held by idle Lean servers (zab stops a Codex Lean server by itself once it has been idle for 30 minutes). One restart a minute. If it answers that your organizers are working on your VM, your bridge comes back when they finish.</p>
+        <p>Otherwise ask in your workshop&rsquo;s channel. Terminal access to your VM is optional: the organizers have it if something needs fixing. If you&rsquo;d like to use <code>codex</code> or <code>claude</code> in a terminal yourself, ask them; <kbd>!session</kbd> in a topic shows the command that continues that session there.</p>
+      </section>
+
+      <p class="guide-source">This guide describes <a href="https://github.com/MathAgents/zulip-agent-bridge">zab</a> v0.2.25. Its source is the <a href="https://github.com/MathAgents/zulip-agent-bridge/blob/v0.2.25/docs/quickstart.md">workshop quick-start</a> in zab&rsquo;s repository on GitHub, except for the steps in ChatGPT&rsquo;s and Claude&rsquo;s settings, which come from OpenAI&rsquo;s and Anthropic&rsquo;s pages linked beside them, read on December 9, 2026.</p>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Maintained by <a href="https://math.mit.edu/~drew/">Andrew Sutherland</a> and <a href="https://people.math.harvard.edu/~mmwood/">Melanie Matchett Wood</a>. See also the <a href="guide.html" aria-current="page">Workshop Guide</a>, <a href="next-steps.html">Next Steps</a> and <a href="./#future-plans">Future Plans</a>, and find MathAgents on <a href="https://github.com/MathAgents">GitHub</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
